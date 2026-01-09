@@ -152,7 +152,7 @@ class TestScreen extends StatelessWidget {
 
           componentPanel(
             context,
-            iconWidget: cpuIcon(getCpuName()),
+            iconWidget: cpuIcon(context, getCpuName()),
             title: "Processor",
             subtitle: getCpuName(),
             details:
@@ -433,15 +433,17 @@ class TestScreen extends StatelessWidget {
     );
   }
 
-  Widget cpuIcon(String cpuName) {
+  Widget cpuIcon(BuildContext context, String cpuName) {
+    final currentTheme = context.watch<ThemeProvider>();
+
     if (cpuName.toLowerCase().contains("intel")) {
       return SvgPicture.asset('assets/icons/intel.svg', width: 50, height: 50);
     } else if (cpuName.toLowerCase().contains("amd")) {
-      return SvgPicture.asset(
-        'assets/icons/amd_ryzen.svg',
-        width: 50,
-        height: 50,
-      );
+      final icon = currentTheme.isDark
+          ? 'assets/icons/amd_ryzen_black.svg'
+          : 'assets/icons/amd_ryzen_white.svg';
+
+      return SvgPicture.asset(icon, width: 50, height: 50);
     }
     return Icon(Icons.device_unknown, size: 50);
   }
@@ -449,20 +451,18 @@ class TestScreen extends StatelessWidget {
   Widget gpuIcon(String gpuName) {
     if (gpuName.toLowerCase().contains("nvidia")) {
       return SvgPicture.asset('assets/icons/nvidia.svg', width: 50, height: 50);
-    } else if (gpuName.toLowerCase().contains("amd graphics")) {
-      return SvgPicture.asset('assets/icons/amd.svg', width: 50, height: 50);
-    } else if (gpuName.contains("amd radeon")) {
+    } else if (gpuName.toLowerCase().contains("rx")) {
+      return SvgPicture.asset('assets/icons/amd_rx.svg', width: 50, height: 50);
+    } else if (gpuName.toLowerCase().contains("amd") &&
+        gpuName.toLowerCase().contains("graphics")) {
       return SvgPicture.asset(
-        'assets/icons/amd_radeon.svg',
+        'assets/icons/amd_radeon_graphics.svg',
         width: 50,
         height: 50,
       );
-    } else if (gpuName.contains("intel graphics")) {
-      return SvgPicture.asset(
-        'assets/icons/intel_graphics.svg',
-        width: 50,
-        height: 50,
-      );
+    } else if (gpuName.toLowerCase().contains("intel") &&
+        gpuName.toLowerCase().contains("graphics")) {
+      return SvgPicture.asset('assets/icons/intel.svg', width: 50, height: 50);
     }
     return Icon(Icons.device_unknown, size: 50);
   }

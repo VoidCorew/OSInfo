@@ -69,10 +69,11 @@ flutter:
     - assets/icons/linux.svg
     - assets/icons/macos.svg
     - assets/icons/intel.svg
-    - assets/icons/amd.svg
+    - assets/icons/amd_rx.svg
     - assets/icons/nvidia.svg
-    - assets/icons/amd_ryzen.svg
-    - assets/icons/amd_radeon.svg
+    - assets/icons/amd_ryzen_white.svg
+    - assets/icons/amd_ryzen_black.svg
+    - assets/icons/amd_radeon_graphics.svg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
